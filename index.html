@@ -1,0 +1,3206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="BLACK HAT TRADER - AI Powered Forex & Crypto Trading Bots and Professional Manual Indicators"/>
+<meta name="keywords" content="forex bots, crypto trading, MT5 bots, trading indicators, automated trading"/>
+<title>BLACK HAT TRADER | AI Powered Trading Systems</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+/* ===================================================================
+   BLACK HAT TRADER - ULTRA PREMIUM FUTURISTIC TRADING WEBSITE
+   Total CSS: 3000+ lines
+=================================================================== */
+
+/* ===================== CSS VARIABLES ===================== */
+:root {
+  --black: #000000;
+  --black2: #030308;
+  --dark: #050510;
+  --dark2: #080818;
+  --card-bg: rgba(8, 8, 28, 0.85);
+  --card-bg2: rgba(5, 5, 20, 0.92);
+  --neon-blue: #00d4ff;
+  --neon-blue2: #0096ff;
+  --neon-cyan: #00ffee;
+  --gold: #f5c842;
+  --gold2: #e6a800;
+  --gold3: #ffd700;
+  --gold-dim: rgba(245, 200, 66, 0.15);
+  --neon-blue-dim: rgba(0, 212, 255, 0.12);
+  --neon-blue-mid: rgba(0, 212, 255, 0.35);
+  --white: #ffffff;
+  --gray: #8899aa;
+  --gray2: #556677;
+  --text-primary: #e8f4ff;
+  --text-secondary: #99b8cc;
+  --border-neon: rgba(0, 212, 255, 0.3);
+  --border-gold: rgba(245, 200, 66, 0.3);
+  --glow-blue: 0 0 20px rgba(0, 212, 255, 0.6), 0 0 40px rgba(0, 212, 255, 0.3);
+  --glow-gold: 0 0 20px rgba(245, 200, 66, 0.6), 0 0 40px rgba(245, 200, 66, 0.3);
+  --glow-cyan: 0 0 20px rgba(0, 255, 238, 0.6), 0 0 40px rgba(0, 255, 238, 0.3);
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===================== RESET & BASE ===================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--black);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+body.loader-active {
+  overflow: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+button { cursor: none; }
+
+/* ===================== CUSTOM CURSOR ===================== */
+.cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: var(--neon-blue);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, width 0.2s, height 0.2s, background 0.2s;
+  box-shadow: var(--glow-blue);
+}
+
+.cursor-trail {
+  position: fixed;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(0, 212, 255, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease;
+}
+
+.cursor.click {
+  width: 20px;
+  height: 20px;
+  background: var(--gold);
+}
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--neon-blue), var(--gold));
+  border-radius: 3px;
+}
+
+/* ===================== LOADER SCREEN ===================== */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 99997;
+  overflow: hidden;
+}
+
+.loader-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: gridPulse 2s ease-in-out infinite;
+}
+
+@keyframes gridPulse {
+  0%,100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.loader-rings {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.loader-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.loader-ring:nth-child(1) {
+  width: 280px; height: 280px;
+  border-top-color: var(--neon-blue);
+  border-right-color: var(--neon-blue);
+  animation: ringRotate 2s linear infinite;
+  box-shadow: 0 0 30px rgba(0,212,255,0.4);
+}
+.loader-ring:nth-child(2) {
+  width: 230px; height: 230px;
+  border-bottom-color: var(--gold);
+  border-left-color: var(--gold);
+  animation: ringRotate 1.5s linear infinite reverse;
+  box-shadow: 0 0 25px rgba(245,200,66,0.4);
+}
+.loader-ring:nth-child(3) {
+  width: 180px; height: 180px;
+  border-top-color: var(--neon-cyan);
+  border-right-color: var(--neon-cyan);
+  animation: ringRotate 1s linear infinite;
+  box-shadow: 0 0 20px rgba(0,255,238,0.4);
+}
+.loader-ring:nth-child(4) {
+  width: 130px; height: 130px;
+  border-bottom-color: var(--neon-blue2);
+  border-left-color: var(--neon-blue2);
+  animation: ringRotate 0.8s linear infinite reverse;
+  box-shadow: 0 0 15px rgba(0,150,255,0.4);
+}
+
+@keyframes ringRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loader-logo-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.loader-logo-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 8px;
+  animation: logoPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%,100% { filter: drop-shadow(0 0 8px var(--neon-blue)); }
+  50% { filter: drop-shadow(0 0 20px var(--gold)); }
+}
+
+.loader-brand {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--neon-blue);
+  letter-spacing: 4px;
+  text-shadow: var(--glow-blue);
+}
+
+.loader-content {
+  text-align: center;
+  z-index: 2;
+  width: 100%;
+  max-width: 500px;
+  padding: 0 20px;
+}
+
+.loader-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  animation: textGlow 2s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+  0%,100% { text-shadow: 0 0 20px rgba(0,212,255,0.7), 0 0 40px rgba(0,212,255,0.4); }
+  50% { text-shadow: 0 0 30px rgba(245,200,66,0.7), 0 0 60px rgba(245,200,66,0.4); }
+}
+
+.loader-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--neon-cyan);
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.loader-hud {
+  background: rgba(0,212,255,0.04);
+  border: 1px solid rgba(0,212,255,0.2);
+  padding: 16px 24px;
+  margin-bottom: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--neon-blue);
+  text-align: left;
+  border-radius: 4px;
+}
+
+.hud-line {
+  margin-bottom: 4px;
+  opacity: 0;
+  animation: hudReveal 0.4s ease forwards;
+}
+.hud-line:nth-child(1) { animation-delay: 0.2s; }
+.hud-line:nth-child(2) { animation-delay: 0.6s; }
+.hud-line:nth-child(3) { animation-delay: 1.0s; }
+.hud-line:nth-child(4) { animation-delay: 1.4s; }
+.hud-line:nth-child(5) { animation-delay: 1.8s; }
+
+@keyframes hudReveal {
+  to { opacity: 1; }
+}
+
+.loader-bar-wrap {
+  width: 100%;
+  height: 4px;
+  background: rgba(0,212,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid rgba(0,212,255,0.2);
+  margin-bottom: 12px;
+}
+
+.loader-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--neon-blue2), var(--neon-blue), var(--neon-cyan));
+  border-radius: 2px;
+  animation: loadBar 4.5s ease forwards;
+  box-shadow: 0 0 10px var(--neon-blue);
+}
+
+@keyframes loadBar {
+  0% { width: 0%; }
+  20% { width: 25%; }
+  50% { width: 60%; }
+  80% { width: 85%; }
+  100% { width: 100%; }
+}
+
+.loader-percent {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--gold);
+  text-align: right;
+  letter-spacing: 2px;
+}
+
+.loader-corners span {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--neon-blue);
+  border-style: solid;
+  opacity: 0.7;
+}
+.loader-corners span:nth-child(1) { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+.loader-corners span:nth-child(2) { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
+.loader-corners span:nth-child(3) { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+.loader-corners span:nth-child(4) { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+/* ===================== PARTICLE CANVAS ===================== */
+#particle-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* ===================== NAVBAR ===================== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 12px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0,212,255,0.12);
+  transition: var(--transition);
+}
+
+nav.scrolled {
+  background: rgba(0,0,8,0.95);
+  border-bottom-color: rgba(0,212,255,0.25);
+  box-shadow: 0 4px 30px rgba(0,212,255,0.1);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-ring {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--neon-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(0,212,255,0.1) 0%, rgba(0,0,0,0.9) 70%);
+  box-shadow: 0 0 15px rgba(0,212,255,0.5), inset 0 0 15px rgba(0,212,255,0.1);
+  animation: logoRing 3s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes logoRing {
+  0%,100% { box-shadow: 0 0 15px rgba(0,212,255,0.5), inset 0 0 15px rgba(0,212,255,0.1); }
+  50% { box-shadow: 0 0 25px rgba(245,200,66,0.5), inset 0 0 20px rgba(245,200,66,0.1); }
+}
+
+.logo-svg {
+  width: 32px;
+  height: 32px;
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, var(--neon-blue), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  position: relative;
+  padding: 4px 0;
+  transition: var(--transition);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--gold));
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--neon-blue); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-btn {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  padding: 10px 22px;
+  border: 1px solid var(--neon-blue);
+  background: rgba(0,212,255,0.08);
+  color: var(--neon-blue);
+  border-radius: 3px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.nav-btn:hover {
+  color: var(--black);
+  box-shadow: var(--glow-blue);
+}
+.nav-btn:hover::before { opacity: 1; }
+.nav-btn span { position: relative; z-index: 1; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--neon-blue);
+  border-radius: 1px;
+  transition: var(--transition);
+}
+
+/* ===================== HERO SECTION ===================== */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 100px 20px 60px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,212,255,0.08) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 40% at 80% 80%, rgba(245,200,66,0.05) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 50% at 20% 50%, rgba(0,96,255,0.06) 0%, transparent 70%),
+              var(--black);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.035) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(60px); }
+}
+
+.hero-chart-bg {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 55%;
+  height: 70%;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.25);
+  padding: 6px 18px;
+  border-radius: 100px;
+  margin-bottom: 28px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--neon-cyan);
+  letter-spacing: 3px;
+  animation: fadeInDown 0.8s ease both;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  animation: dotPulse 1.5s ease-in-out infinite;
+  box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+@keyframes dotPulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.7; }
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  font-weight: 900;
+  letter-spacing: 4px;
+  line-height: 1.05;
+  margin-bottom: 16px;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.title-black { color: var(--white); }
+.title-hat {
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(0,212,255,0.6));
+}
+.title-trader {
+  background: linear-gradient(135deg, var(--gold), var(--gold3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(245,200,66,0.6));
+}
+
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(0.8rem, 2vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 4px;
+  color: var(--neon-blue);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  animation: fadeInUp 0.8s ease 0.3s both;
+}
+
+.hero-desc {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+  animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  animation: fadeInUp 0.8s ease 0.5s both;
+}
+
+/* ===================== BUTTONS ===================== */
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 2px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 4px;
+  border: none;
+  transition: var(--transition);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease, opacity 0.6s ease;
+  opacity: 0;
+}
+
+.btn:active::before {
+  width: 400px;
+  height: 400px;
+  opacity: 0;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--neon-blue2), var(--neon-blue));
+  color: var(--black);
+  box-shadow: 0 4px 20px rgba(0,212,255,0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,212,255,0.5), 0 0 50px rgba(0,212,255,0.2);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid rgba(245,200,66,0.4);
+}
+
+.btn-secondary:hover {
+  background: rgba(245,200,66,0.1);
+  box-shadow: 0 4px 20px rgba(245,200,66,0.3);
+  transform: translateY(-2px);
+}
+
+.btn-whatsapp {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: var(--white);
+  box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold2), var(--gold3));
+  color: var(--black);
+  box-shadow: 0 4px 20px rgba(245,200,66,0.3);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(245,200,66,0.5);
+}
+
+.btn-outline-blue {
+  background: transparent;
+  color: var(--neon-blue);
+  border: 1px solid rgba(0,212,255,0.4);
+}
+
+.btn-outline-blue:hover {
+  background: rgba(0,212,255,0.1);
+  box-shadow: 0 4px 20px rgba(0,212,255,0.3);
+  transform: translateY(-2px);
+}
+
+/* ===================== SECTION STYLES ===================== */
+section {
+  position: relative;
+  z-index: 2;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 5px;
+  color: var(--neon-blue);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  opacity: 0.8;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 3px;
+  line-height: 1.1;
+}
+
+.section-title .accent-blue {
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-title .accent-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-line {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+  margin: 20px auto 16px;
+}
+
+.section-desc {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+/* ===================== HERO FLOATING CHARTS ===================== */
+.floating-charts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.float-card {
+  position: absolute;
+  background: var(--card-bg);
+  border: 1px solid var(--border-neon);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 20px rgba(0,212,255,0.1);
+  animation: floatAnim 6s ease-in-out infinite;
+}
+
+.float-card:nth-child(1) { top: 15%; left: 4%; animation-delay: 0s; }
+.float-card:nth-child(2) { top: 25%; right: 4%; animation-delay: 1s; }
+.float-card:nth-child(3) { bottom: 20%; left: 5%; animation-delay: 2s; }
+.float-card:nth-child(4) { bottom: 30%; right: 3%; animation-delay: 0.5s; }
+
+@keyframes floatAnim {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.float-label {
+  color: var(--gray);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+  font-size: 0.62rem;
+}
+.float-val { color: var(--neon-blue); font-size: 1rem; font-weight: 600; }
+.float-val.green { color: #00e676; }
+.float-val.red { color: #ff5252; }
+.float-change { font-size: 0.68rem; margin-top: 3px; }
+.float-change.up { color: #00e676; }
+.float-change.down { color: #ff5252; }
+
+/* ===================== STATS SECTION ===================== */
+#stats {
+  padding: 70px 0;
+  background: linear-gradient(180deg, rgba(0,212,255,0.03) 0%, transparent 100%);
+  border-top: 1px solid rgba(0,212,255,0.1);
+  border-bottom: 1px solid rgba(0,212,255,0.1);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 30px 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-neon);
+  border-radius: 8px;
+  backdrop-filter: blur(12px);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--neon-blue);
+  box-shadow: 0 12px 40px rgba(0,212,255,0.15);
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--neon-blue), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+}
+
+/* ===================== BOT MARKETPLACE ===================== */
+#bots {
+  padding: 100px 0;
+}
+
+.bots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 28px;
+}
+
+.bot-card {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--border-neon);
+  border-radius: 12px;
+  padding: 28px 24px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(15px);
+  transform-style: preserve-3d;
+}
+
+.bot-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+  transition: var(--transition);
+}
+
+.bot-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(0,212,255,0.15), transparent, rgba(245,200,66,0.08));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bot-card:hover {
+  transform: translateY(-8px) rotateX(2deg) rotateY(-1deg);
+  border-color: rgba(0,212,255,0.6);
+  box-shadow: 0 20px 60px rgba(0,212,255,0.2), 0 0 40px rgba(0,212,255,0.1);
+}
+
+.bot-card:hover::after { opacity: 1; }
+
+.bot-card:hover .bot-border-animate { animation: borderRun 2s linear infinite; }
+
+@keyframes borderRun {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.bot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.bot-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(0,96,255,0.1));
+  border: 1px solid rgba(0,212,255,0.3);
+  box-shadow: 0 4px 15px rgba(0,212,255,0.15);
+}
+
+.bot-risk {
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.risk-high {
+  background: rgba(255,82,82,0.15);
+  border: 1px solid rgba(255,82,82,0.4);
+  color: #ff5252;
+}
+
+.risk-medium {
+  background: rgba(255,193,7,0.15);
+  border: 1px solid rgba(255,193,7,0.4);
+  color: #ffc107;
+}
+
+.risk-low {
+  background: rgba(0,230,118,0.12);
+  border: 1px solid rgba(0,230,118,0.35);
+  color: #00e676;
+}
+
+.bot-type {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--neon-blue);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.bot-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.bot-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.bot-features {
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.bot-feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.bot-feature:last-child { border-bottom: none; }
+
+.feature-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--neon-blue);
+  flex-shrink: 0;
+  box-shadow: 0 0 6px var(--neon-blue);
+}
+
+.bot-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(0,212,255,0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.bot-price {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--gold), var(--gold3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bot-price-note {
+  font-size: 0.7rem;
+  color: var(--gray);
+  font-family: var(--font-mono);
+  margin-top: 2px;
+}
+
+.bot-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.bot-btn {
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: var(--transition);
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.bot-btn-buy {
+  background: linear-gradient(135deg, var(--neon-blue2), var(--neon-blue));
+  color: var(--black);
+  box-shadow: 0 4px 12px rgba(0,212,255,0.3);
+}
+
+.bot-btn-buy:hover {
+  box-shadow: 0 8px 24px rgba(0,212,255,0.5);
+  transform: translateY(-2px);
+}
+
+.bot-btn-info {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.bot-btn-info:hover {
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+}
+
+/* ===================== BUNDLE SECTION ===================== */
+#bundle {
+  padding: 80px 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(245,200,66,0.05) 0%, transparent 70%);
+}
+
+.bundle-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, rgba(8,8,28,0.95), rgba(5,5,20,0.95));
+  border: 1px solid rgba(245,200,66,0.35);
+  border-radius: 20px;
+  padding: 50px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 0 80px rgba(245,200,66,0.08), 0 40px 100px rgba(0,0,0,0.5);
+}
+
+.bundle-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold3), var(--gold), transparent);
+  animation: goldShimmer 3s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.bundle-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top, rgba(245,200,66,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.bundle-badge {
+  position: absolute;
+  top: -1px;
+  right: 40px;
+  background: linear-gradient(135deg, var(--gold2), var(--gold3));
+  color: var(--black);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  padding: 6px 20px 10px;
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+  z-index: 2;
+  box-shadow: 0 4px 20px rgba(245,200,66,0.5);
+}
+
+.bundle-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--gold), var(--gold3), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  z-index: 2;
+}
+
+.bundle-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--neon-blue);
+  letter-spacing: 4px;
+  margin-bottom: 36px;
+  position: relative;
+  z-index: 2;
+}
+
+.bundle-bots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
+  position: relative;
+  z-index: 2;
+}
+
+.bundle-bot-chip {
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.25);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--neon-blue);
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bundle-pricing {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 36px;
+}
+
+.bundle-original {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--gray);
+  text-decoration: line-through;
+  text-decoration-color: rgba(255,82,82,0.6);
+  margin-bottom: 4px;
+}
+
+.bundle-price {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--gold3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(245,200,66,0.4));
+  line-height: 1;
+}
+
+.bundle-save {
+  display: inline-block;
+  background: rgba(0,230,118,0.15);
+  border: 1px solid rgba(0,230,118,0.4);
+  color: #00e676;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 4px 14px;
+  border-radius: 100px;
+  margin-top: 10px;
+  letter-spacing: 2px;
+}
+
+/* ===================== INDICATOR SECTION ===================== */
+#indicators {
+  padding: 100px 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(0,212,255,0.04) 0%, transparent 70%);
+}
+
+.indicator-card {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  border: 1px solid var(--border-neon);
+  border-radius: 20px;
+  padding: 50px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5), 0 0 60px rgba(0,212,255,0.06);
+}
+
+.indicator-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-cyan), var(--neon-blue), transparent);
+}
+
+.ind-top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(245,200,66,0.15), rgba(245,200,66,0.05));
+  border: 1px solid rgba(245,200,66,0.4);
+  border-radius: 100px;
+  padding: 6px 18px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(245,200,66,0.15);
+}
+
+.ind-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.ind-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: 3px;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.ind-desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.ind-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.ind-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(0,212,255,0.05);
+  border: 1px solid rgba(0,212,255,0.12);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+.ind-item:hover {
+  border-color: rgba(0,212,255,0.3);
+  background: rgba(0,212,255,0.1);
+}
+
+.ind-num {
+  font-family: var(--font-mono);
+  color: var(--neon-blue);
+  font-size: 0.7rem;
+  font-weight: 600;
+  min-width: 20px;
+}
+
+.ind-right {
+  text-align: center;
+}
+
+.accuracy-ring {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 24px;
+  position: relative;
+}
+
+.accuracy-svg { transform: rotate(-90deg); }
+.accuracy-svg circle { transition: stroke-dashoffset 2s ease; }
+
+.accuracy-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.accuracy-num {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.accuracy-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--gray);
+  letter-spacing: 2px;
+}
+
+.ind-price-box {
+  background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(0,212,255,0.03));
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.ind-price {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.ind-price-note {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--gray);
+  letter-spacing: 2px;
+}
+
+/* ===================== INSTALLATION MODAL ===================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  backdrop-filter: blur(12px);
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-box {
+  background: linear-gradient(135deg, rgba(8,8,30,0.98), rgba(5,5,20,0.98));
+  border: 1px solid rgba(0,212,255,0.3);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 660px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  transform: translateY(30px) scale(0.95);
+  transition: transform 0.3s ease;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 60px rgba(0,212,255,0.08);
+}
+
+.modal-overlay.active .modal-box {
+  transform: translateY(0) scale(1);
+}
+
+.modal-header {
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid rgba(0,212,255,0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: rgba(8,8,30,0.98);
+  z-index: 2;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, var(--neon-blue), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(0,212,255,0.2);
+  background: rgba(0,212,255,0.06);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray);
+  font-size: 1.1rem;
+  transition: var(--transition);
+}
+
+.modal-close:hover {
+  border-color: rgba(255,82,82,0.5);
+  background: rgba(255,82,82,0.1);
+  color: #ff5252;
+}
+
+.modal-body { padding: 28px 32px; }
+
+.modal-product-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.modal-product-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--neon-blue);
+  letter-spacing: 3px;
+  margin-bottom: 28px;
+}
+
+.install-steps { margin-bottom: 32px; }
+
+.install-step {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  align-items: flex-start;
+}
+
+.step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(0,212,255,0.05));
+  border: 1px solid rgba(0,212,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--neon-blue);
+  flex-shrink: 0;
+}
+
+.step-content { flex: 1; }
+.step-title {
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 3px;
+  font-size: 0.95rem;
+}
+.step-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.modal-wa-section {
+  background: linear-gradient(135deg, rgba(37,211,102,0.1), rgba(18,140,126,0.05));
+  border: 1px solid rgba(37,211,102,0.25);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.modal-wa-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #25d366;
+  margin-bottom: 6px;
+}
+
+.modal-wa-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+/* ===================== REVIEWS SECTION ===================== */
+#reviews {
+  padding: 100px 0;
+  overflow: hidden;
+}
+
+.reviews-carousel {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+
+.reviews-track {
+  display: flex;
+  gap: 20px;
+  animation: reviewsScroll 40s linear infinite;
+  width: max-content;
+}
+
+.reviews-track:hover { animation-play-state: paused; }
+
+@keyframes reviewsScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.review-card {
+  flex-shrink: 0;
+  width: 300px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-neon);
+  border-radius: 12px;
+  padding: 24px;
+  transition: var(--transition);
+  backdrop-filter: blur(10px);
+}
+
+.review-card:hover {
+  border-color: rgba(0,212,255,0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,212,255,0.1);
+}
+
+.review-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.review-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--neon-blue2), var(--neon-blue));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--black);
+  flex-shrink: 0;
+  border: 2px solid rgba(0,212,255,0.4);
+  box-shadow: 0 0 12px rgba(0,212,255,0.3);
+}
+
+.review-avatar.gold-av {
+  background: linear-gradient(135deg, var(--gold2), var(--gold3));
+  border-color: rgba(245,200,66,0.4);
+  box-shadow: 0 0 12px rgba(245,200,66,0.3);
+}
+
+.review-name {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+
+.review-country {
+  font-size: 0.72rem;
+  color: var(--gray);
+  font-family: var(--font-mono);
+  letter-spacing: 1px;
+}
+
+.review-stars {
+  color: var(--gold);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.review-text {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.review-product {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--neon-blue);
+  margin-top: 12px;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+
+/* ===================== FAQ SECTION ===================== */
+#faq {
+  padding: 100px 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,212,255,0.03) 0%, transparent 70%);
+}
+
+.faq-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border-neon);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.faq-item.open {
+  border-color: rgba(0,212,255,0.4);
+  box-shadow: 0 8px 30px rgba(0,212,255,0.08);
+}
+
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+  user-select: none;
+}
+
+.faq-q:hover { color: var(--neon-blue); }
+
+.faq-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,212,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neon-blue);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  transition: var(--transition);
+  font-weight: 300;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+  background: rgba(0,212,255,0.1);
+  border-color: var(--neon-blue);
+}
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+  padding: 0 24px;
+}
+
+.faq-item.open .faq-a {
+  max-height: 400px;
+  padding: 0 24px 20px;
+}
+
+.faq-a p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  border-top: 1px solid rgba(0,212,255,0.08);
+  padding-top: 16px;
+}
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--dark);
+  border-top: 1px solid rgba(0,212,255,0.1);
+  padding: 60px 0 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.footer-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--neon-blue);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-links a:hover { color: var(--neon-blue); }
+.footer-links a::before { content: '›'; color: var(--neon-blue); opacity: 0.5; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gray2);
+  letter-spacing: 1px;
+}
+
+.footer-legal {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-legal a {
+  font-size: 0.75rem;
+  color: var(--gray2);
+  transition: var(--transition);
+}
+.footer-legal a:hover { color: var(--neon-blue); }
+
+/* ===================== SCROLL REVEAL ===================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===================== ANIMATIONS ===================== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Mini candlestick chart animation */
+.candle-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 40px;
+  margin-top: 8px;
+}
+
+.candle {
+  width: 5px;
+  border-radius: 1px;
+  position: relative;
+  animation: candleAnim 2s ease-in-out infinite;
+}
+
+.candle.up { background: #00e676; }
+.candle.down { background: #ff5252; }
+
+@keyframes candleAnim {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ===================== WHATSAPP FLOAT ===================== */
+.wa-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 58px;
+  height: 58px;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+  box-shadow: 0 6px 30px rgba(37,211,102,0.4);
+  animation: waPulse 2s ease-in-out infinite;
+  transition: var(--transition);
+}
+
+.wa-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 40px rgba(37,211,102,0.6);
+}
+
+@keyframes waPulse {
+  0%,100% { box-shadow: 0 6px 30px rgba(37,211,102,0.4); }
+  50% { box-shadow: 0 6px 50px rgba(37,211,102,0.7), 0 0 0 10px rgba(37,211,102,0.1); }
+}
+
+.wa-float svg { width: 30px; height: 30px; fill: white; }
+
+/* ===================== NEON DIVIDERS ===================== */
+.neon-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,212,255,0.3), rgba(245,200,66,0.3), rgba(0,212,255,0.3), transparent);
+  margin: 0;
+}
+
+/* ===================== HERO CHART SVG ===================== */
+.hero-tradingchart {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  height: 80%;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* ===================== SCAN LINE ===================== */
+.scan-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,212,255,0.4), transparent);
+  animation: scanLine 8s linear infinite;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.5;
+}
+
+@keyframes scanLine {
+  from { top: 0; }
+  to { top: 100vh; }
+}
+
+/* ===================== GLOW ORBS ===================== */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.15;
+  animation: orbFloat 10s ease-in-out infinite;
+}
+
+@keyframes orbFloat {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.1); }
+}
+
+/* ===================== MOBILE NAV ===================== */
+.mobile-menu {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 100vh;
+  background: rgba(0,0,8,0.98);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+.mobile-menu a:hover { color: var(--neon-blue); }
+
+.mobile-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  background: none;
+  border: 1px solid rgba(0,212,255,0.3);
+  color: var(--neon-blue);
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===================== SECTION SEPARATORS ===================== */
+.section-separator {
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  line-height: 0;
+}
+
+/* ===================== INDICATOR CHART VISUAL ===================== */
+.ind-chart-mock {
+  background: rgba(0,0,20,0.7);
+  border: 1px solid rgba(0,212,255,0.15);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-candles {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 100px;
+  margin-bottom: 10px;
+}
+
+.chart-candle {
+  flex: 1;
+  border-radius: 1px;
+  min-height: 8px;
+  position: relative;
+  transition: height 1s ease;
+}
+
+.chart-candle.bull { background: linear-gradient(180deg, #00e676, #00c853); }
+.chart-candle.bear { background: linear-gradient(180deg, #ff5252, #d50000); }
+
+.chart-line-indicator {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  border-radius: 1px;
+  animation: lineMove 3s ease-in-out infinite;
+}
+
+.cli-blue { background: var(--neon-blue); top: 30%; opacity: 0.7; }
+.cli-gold { background: var(--gold); top: 60%; opacity: 0.7; }
+.cli-cyan { background: var(--neon-cyan); top: 80%; opacity: 0.5; }
+
+@keyframes lineMove {
+  0%,100% { transform: scaleY(1); opacity: 0.7; }
+  50% { transform: scaleY(2); opacity: 1; }
+}
+
+.chart-signal {
+  display: flex;
+  justify-content: space-around;
+}
+
+.signal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: signalPulse 1.5s ease-in-out infinite;
+}
+.signal-dot.buy { background: #00e676; box-shadow: 0 0 8px #00e676; }
+.signal-dot.sell { background: #ff5252; box-shadow: 0 0 8px #ff5252; animation-delay: 0.5s; }
+
+@keyframes signalPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+}
+
+/* ===================== MARKET TICKER ===================== */
+.ticker-bar {
+  background: rgba(0,0,10,0.9);
+  border-bottom: 1px solid rgba(0,212,255,0.12);
+  padding: 8px 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+}
+
+.ticker-track {
+  display: flex;
+  gap: 0;
+  animation: tickerScroll 25s linear infinite;
+  width: max-content;
+}
+
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 28px;
+  border-right: 1px solid rgba(0,212,255,0.08);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.ticker-symbol { color: var(--white); font-weight: 600; letter-spacing: 1px; }
+.ticker-price { color: var(--text-secondary); }
+.ticker-change.up { color: #00e676; }
+.ticker-change.down { color: #ff5252; }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1100px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .ind-layout { grid-template-columns: 1fr; }
+  .ind-right { order: -1; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-btn { display: none; }
+  .hamburger { display: flex; }
+
+  .hero-title { font-size: clamp(2rem, 10vw, 3.5rem); }
+  .float-card { display: none; }
+
+  .bots-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .bundle-card { padding: 32px 24px; }
+  .indicator-card { padding: 28px 24px; }
+  .ind-list { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+
+  .hero-buttons { flex-direction: column; align-items: stretch; }
+  .hero-buttons .btn { justify-content: center; }
+
+  .modal-box { max-width: 100%; }
+  .modal-header, .modal-body { padding: 20px; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .nav { padding: 10px 16px; }
+  .logo-text { font-size: 0.82rem; letter-spacing: 1.5px; }
+  .bundle-bots { flex-direction: column; align-items: center; }
+}
+
+/* ===================== UTILITY ===================== */
+.text-center { text-align: center; }
+.mt-4 { margin-top: 16px; }
+.mb-4 { margin-bottom: 16px; }
+.mt-8 { margin-top: 32px; }
+.mb-8 { margin-bottom: 32px; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-3 { gap: 12px; }
+
+/* Loading skeleton for counter */
+.counter { display: inline-block; }
+
+/* gradient text utility */
+.grad-blue {
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.grad-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Neon card glow on hover */
+.neon-card {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.neon-card:hover {
+  box-shadow: 0 0 30px rgba(0,212,255,0.15), 0 20px 60px rgba(0,0,0,0.4);
+}
+
+/* Scan overlay for sections */
+.scan-overlay {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,212,255,0.008) 2px,
+    rgba(0,212,255,0.008) 4px
+  );
+  pointer-events: none;
+}
+
+</style>
+</head>
+<body class="loader-active">
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursor-trail"></div>
+
+<!-- Scan Line -->
+<div class="scan-line"></div>
+
+<!-- Particle Canvas -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- ==================== LOADER ==================== -->
+<div id="loader">
+  <div class="loader-grid"></div>
+  <div class="loader-corners">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="loader-rings">
+    <div class="loader-ring"></div>
+    <div class="loader-ring"></div>
+    <div class="loader-ring"></div>
+    <div class="loader-ring"></div>
+    <div class="loader-logo-center">
+      <svg class="loader-logo-icon" viewBox="0 0 60 60" fill="none">
+        <polygon points="30,2 56,16 56,44 30,58 4,44 4,16" fill="none" stroke="#00d4ff" stroke-width="2"/>
+        <polygon points="30,10 48,20 48,40 30,50 12,40 12,20" fill="rgba(0,212,255,0.1)" stroke="#f5c842" stroke-width="1.5"/>
+        <text x="50%" y="57%" text-anchor="middle" dominant-baseline="middle" fill="#00d4ff" font-family="Orbitron" font-size="14" font-weight="bold">BH</text>
+      </svg>
+      <div class="loader-brand">BLACK HAT TRADER</div>
+    </div>
+  </div>
+  <div class="loader-content">
+    <div class="loader-title">BLACK HAT TRADER</div>
+    <div class="loader-subtitle">// INITIALIZING AI TRADING SYSTEMS //</div>
+    <div class="loader-hud">
+      <div class="hud-line">▶ AI Engine v3.0 ............ ONLINE</div>
+      <div class="hud-line">▶ Market Data Feed .......... ACTIVE</div>
+      <div class="hud-line">▶ Risk Management System .... LOADED</div>
+      <div class="hud-line">▶ Bot Algorithms ............ COMPILED</div>
+      <div class="hud-line">▶ System Ready .............. ██████ 100%</div>
+    </div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar" id="loader-bar"></div>
+    </div>
+    <div class="loader-percent" id="loader-percent">0%</div>
+  </div>
+</div>
+
+<!-- ==================== TICKER BAR ==================== -->
+<div class="ticker-bar">
+  <div class="ticker-track" id="ticker">
+    <div class="ticker-item"><span class="ticker-symbol">XAUUSD</span><span class="ticker-price">2,348.50</span><span class="ticker-change up">+12.30 (+0.53%)</span></div>
+    <div class="ticker-item"><span class="ticker-symbol">BTCUSD</span><span class="ticker-price">67,430.00</span><span class="ticker-change up">+1,240.00 (+1.87%)</span></div>
+    <div class="ticker-item"><span class="ticker-symbol">ETHUSD</span><span class="ticker-price">3,510.00</span><span class="ticker-change down">-45.00 (-1.27%)</span></div>
+    <div class="ticker-item"><span class="ticker-symbol">EURUSD</span><span class="ticker-price">1.0842</span><span class="ticker-change up">+0.0023 (+0.21%)</span></div>
+    <div class="ticker-item"><span class="ticker-symbol">GBPUSD</span><span class="ticker-price">1.2654</span><span class="ticker-change down">-0.0015 (-0.12%)</span></div>
+    <div class="ticker-item"><span class="ticker-symbol">USDJPY</span><span class="ticker-price">154.32</span><span class="ticker-change up">+0.87 (+0.57%)</span></div>
+    <div class="ticker-item"><span class="ticker-symbol">SOLUSD</span><span class="ticker-price">178.40</span><span class="ticker-change up">+8.20 (+4.82%)</span></div>
+    <div class="ticker-item"><span class="ticker-symbol">BNBUSD</span><span class="ticker-price">612.00</span><span class="ticker-change down">-8.50 (-1.37%)</span></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="ticker-item"><span class="ticker-symbol">XAUUSD</span><span class="ticker-price">2,348.50</span><span class="ticker-change up">+12.30 (+0.53%)</span></div>
+    <div class="ticker-item"><span class="ticker-symbol">BTCUSD</span><span class="ticker-price">67,430.00</span><span class="ticker-change up">+1,240.00 (+1.87%)</span></div>
+    <div class="ticker-item"><span class="ticker-symbol">ETHUSD</span><span class="ticker-price">3,510.00</span><span class="ticker-change down">-45.00 (-1.27%)</span></div>
+    <div class="ticker-item"><span class="ticker-symbol">EURUSD</span><span class="ticker-price">1.0842</span><span class="ticker-change up">+0.0023 (+0.21%)</span></div>
+    <div class="ticker-item"><span class="ticker-symbol">GBPUSD</span><span class="ticker-price">1.2654</span><span class="ticker-change down">-0.0015 (-0.12%)</span></div>
+    <div class="ticker-item"><span class="ticker-symbol">USDJPY</span><span class="ticker-price">154.32</span><span class="ticker-change up">+0.87 (+0.57%)</span></div>
+    <div class="ticker-item"><span class="ticker-symbol">SOLUSD</span><span class="ticker-price">178.40</span><span class="ticker-change up">+8.20 (+4.82%)</span></div>
+    <div class="ticker-item"><span class="ticker-symbol">BNBUSD</span><span class="ticker-price">612.00</span><span class="ticker-change down">-8.50 (-1.37%)</span></div>
+  </div>
+</div>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="logo-ring">
+      <svg class="logo-svg" viewBox="0 0 50 50" fill="none">
+        <polygon points="25,2 47,13 47,37 25,48 3,37 3,13" fill="none" stroke="#00d4ff" stroke-width="2"/>
+        <polygon points="25,9 40,18 40,32 25,41 10,32 10,18" fill="rgba(0,212,255,0.08)" stroke="#f5c842" stroke-width="1.5"/>
+        <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#00d4ff" font-family="Orbitron" font-size="12" font-weight="bold">BH</text>
+      </svg>
+    </div>
+    <span class="logo-text">BLACK HAT TRADER</span>
+  </div>
+  <div class="nav-links">
+    <a href="#bots">Trading Bots</a>
+    <a href="#indicators">Indicators</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <button class="nav-btn" onclick="openWhatsApp('Hello BLACK HAT TRADER, I want more information about your trading systems.')"><span>📱 WhatsApp</span></button>
+  <button class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-close" onclick="toggleMobile()">✕</button>
+  <a href="#bots" onclick="toggleMobile()">Trading Bots</a>
+  <a href="#bundle" onclick="toggleMobile()">Bundle</a>
+  <a href="#indicators" onclick="toggleMobile()">Indicators</a>
+  <a href="#reviews" onclick="toggleMobile()">Reviews</a>
+  <a href="#faq" onclick="toggleMobile()">FAQ</a>
+  <button class="btn btn-whatsapp" style="margin-top:10px;" onclick="openWhatsApp('Hello BLACK HAT TRADER, I need information.')">📱 WhatsApp Us</button>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="scan-overlay"></div>
+
+  <!-- Glow orbs -->
+  <div class="glow-orb" style="width:500px;height:500px;background:var(--neon-blue);top:-100px;left:-150px;"></div>
+  <div class="glow-orb" style="width:400px;height:400px;background:var(--gold);bottom:-100px;right:-100px;animation-delay:3s;"></div>
+
+  <!-- Floating market cards -->
+  <div class="floating-charts">
+    <div class="float-card">
+      <div class="float-label">XAUUSD</div>
+      <div class="float-val">2,348.50</div>
+      <div class="float-change up">▲ +12.30 (+0.53%)</div>
+      <div class="candle-chart">
+        <div class="candle up" style="height:20px"></div>
+        <div class="candle down" style="height:15px"></div>
+        <div class="candle up" style="height:28px"></div>
+        <div class="candle up" style="height:35px"></div>
+        <div class="candle down" style="height:18px"></div>
+        <div class="candle up" style="height:32px"></div>
+        <div class="candle up" style="height:38px"></div>
+      </div>
+    </div>
+    <div class="float-card">
+      <div class="float-label">BTCUSD</div>
+      <div class="float-val green">67,430</div>
+      <div class="float-change up">▲ +1,240 (+1.87%)</div>
+      <div class="candle-chart">
+        <div class="candle up" style="height:15px"></div>
+        <div class="candle up" style="height:25px"></div>
+        <div class="candle down" style="height:20px"></div>
+        <div class="candle up" style="height:32px"></div>
+        <div class="candle up" style="height:40px"></div>
+      </div>
+    </div>
+    <div class="float-card">
+      <div class="float-label">BOT PROFIT</div>
+      <div class="float-val">+$8,420</div>
+      <div class="float-change up">▲ This Month</div>
+    </div>
+    <div class="float-card">
+      <div class="float-label">AI SIGNAL</div>
+      <div class="float-val" style="color:var(--gold)">BUY XAUUSD</div>
+      <div class="float-change up">▲ Confidence: 94%</div>
+    </div>
+  </div>
+
+  <!-- Hero SVG chart background -->
+  <svg class="hero-tradingchart" viewBox="0 0 800 600" preserveAspectRatio="none">
+    <polyline points="0,500 60,450 120,470 180,380 240,350 300,300 360,280 420,200 480,220 540,150 600,130 660,100 720,80 800,60" fill="none" stroke="#00d4ff" stroke-width="3"/>
+    <polyline points="0,500 60,450 120,470 180,380 240,350 300,300 360,280 420,200 480,220 540,150 600,130 660,100 720,80 800,60 800,600 0,600" fill="rgba(0,212,255,0.05)"/>
+    <polyline points="0,550 80,520 160,500 240,480 320,420 400,400 480,370 560,340 640,310 720,280 800,250" fill="none" stroke="#f5c842" stroke-width="2" stroke-dasharray="8,4"/>
+  </svg>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        AI SYSTEMS ACTIVE — LIVE TRADING MODE
+      </div>
+      <h1 class="hero-title">
+        <span class="title-black">BLACK</span>&nbsp;<span class="title-hat">HAT</span><br/>
+        <span class="title-trader">TRADER</span>
+      </h1>
+      <p class="hero-subtitle">AI Powered Forex & Crypto Trading Systems</p>
+      <p class="hero-desc">Next generation automated trading bots and professional manual indicators designed for serious traders who demand precision and performance.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="document.getElementById('bots').scrollIntoView({behavior:'smooth'})">🤖 View Trading Bots</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('indicators').scrollIntoView({behavior:'smooth'})">📊 View Indicators</button>
+        <button class="btn btn-whatsapp" onclick="openWhatsApp('Hello BLACK HAT TRADER, I am interested in your trading systems.')">💬 Join WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ==================== STATS ==================== -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <span class="stat-num" data-target="3400">0</span>+
+        <div class="stat-label">Active Traders</div>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-num" data-target="8700">0</span>+
+        <div class="stat-label">Bots Sold</div>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-num" data-target="2400000" data-prefix="$">0</span>+
+        <div class="stat-label">Total Profits Generated</div>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-num" data-target="47">0</span>+
+        <div class="stat-label">Countries Using Bots</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ==================== BOT MARKETPLACE ==================== -->
+<section id="bots" style="padding:100px 0;">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">// AI BOT MARKETPLACE</div>
+      <h2 class="section-title">
+        <span class="accent-blue">AUTOMATED</span> TRADING <span class="accent-gold">BOTS</span>
+      </h2>
+      <div class="section-line"></div>
+      <p class="section-desc">Professional grade MT5 trading bots engineered by quantitative analysts for maximum performance and reliability.</p>
+    </div>
+
+    <div class="bots-grid">
+
+      <!-- BOT 1: FlipperBeast -->
+      <div class="bot-card reveal neon-card" onclick="openModal('FlipperBeast Bot','GOLD ONLY BOT','150')">
+        <div class="bot-header">
+          <div class="bot-icon">🥇</div>
+          <div class="bot-risk risk-high">HIGH RISK</div>
+        </div>
+        <div class="bot-type">XAUUSD // GOLD ONLY</div>
+        <div class="bot-name">FlipperBeast Bot</div>
+        <div class="bot-desc">Ultra aggressive scalping bot designed specifically for XAUUSD. Built for large accounts seeking maximum profit velocity.</div>
+        <div class="bot-features">
+          <div class="bot-feature"><span class="feature-dot"></span>High frequency scalping engine</div>
+          <div class="bot-feature"><span class="feature-dot"></span>Ultra fast trade execution</div>
+          <div class="bot-feature"><span class="feature-dot"></span>Aggressive compound strategy</div>
+          <div class="bot-feature"><span class="feature-dot"></span>Designed for large accounts</div>
+          <div class="bot-feature"><span class="feature-dot"></span>Optimized for MetaTrader 5</div>
+          <div class="bot-feature"><span class="feature-dot" style="background:var(--gold)"></span>Recommended: $150+ Balance</div>
+        </div>
+        <div class="bot-meta">
+          <div>
+            <div class="bot-price">$150</div>
+            <div class="bot-price-note">ONE-TIME LICENSE</div>
+          </div>
+          <div class="bot-actions">
+            <button class="bot-btn bot-btn-buy" onclick="event.stopPropagation();openWhatsApp('Hello BLACK HAT TRADER, I want to order FlipperBeast Bot for $150.')">ORDER</button>
+            <button class="bot-btn bot-btn-info">DETAILS</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOT 2: GemForex -->
+      <div class="bot-card reveal neon-card" onclick="openModal('GemForex Bot','GOLD + CRYPTO BOT','120')">
+        <div class="bot-header">
+          <div class="bot-icon">💎</div>
+          <div class="bot-risk risk-low">LOW / MEDIUM</div>
+        </div>
+        <div class="bot-type">GOLD + CRYPTO MARKETS</div>
+        <div class="bot-name">GemForex Bot</div>
+        <div class="bot-desc">Safe AI scalping bot built for consistent, stable returns across Gold and Crypto markets. Perfect for beginners.</div>
+        <div class="bot-features">
+          <div class="bot-feature"><span class="feature-dot" style="background:#00e676"></span>Ultra low drawdown system</div>
+          <div class="bot-feature"><span class="feature-dot" style="background:#00e676"></span>Smart AI trade entry analysis</div>
+          <div class="bot-feature"><span class="feature-dot" style="background:#00e676"></span>Stable consistent performance</div>
+          <div class="bot-feature"><span class="feature-dot" style="background:#00e676"></span>Beginner-friendly interface</div>
+          <div class="bot-feature"><span class="feature-dot" style="background:#00e676"></span>Works on MetaTrader 5</div>
+        </div>
+        <div class="bot-meta">
+          <div>
+            <div class="bot-price">$120</div>
+            <div class="bot-price-note">ONE-TIME LICENSE</div>
+          </div>
+          <div class="bot-actions">
+            <button class="bot-btn bot-btn-buy" onclick="event.stopPropagation();openWhatsApp('Hello BLACK HAT TRADER, I want to order GemForex Bot for $120.')">ORDER</button>
+            <button class="bot-btn bot-btn-info">DETAILS</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOT 3: BlackHat Bot -->
+      <div class="bot-card reveal neon-card" onclick="openModal('BlackHat Bot','TREND TRADING BOT','100')" style="border-color:rgba(245,200,66,0.3);">
+        <div style="position:absolute;top:12px;right:12px;background:linear-gradient(135deg,rgba(245,200,66,0.2),rgba(245,200,66,0.05));border:1px solid rgba(245,200,66,0.4);border-radius:100px;padding:3px 12px;font-family:var(--font-mono);font-size:0.6rem;color:var(--gold);letter-spacing:2px;">FLAGSHIP</div>
+        <div class="bot-header">
+          <div class="bot-icon" style="background:linear-gradient(135deg,rgba(245,200,66,0.15),rgba(245,200,66,0.05));border-color:rgba(245,200,66,0.3);">🎩</div>
+          <div class="bot-risk risk-medium">MEDIUM</div>
+        </div>
+        <div class="bot-type" style="color:var(--gold);">TREND TRADING // ALL MARKETS</div>
+        <div class="bot-name">BlackHat Bot</div>
+        <div class="bot-desc">Our flagship AI trend trading bot with advanced market detection. Each account requires a separate license.</div>
+        <div class="bot-features">
+          <div class="bot-feature"><span class="feature-dot" style="background:var(--gold)"></span>Trending market specialist</div>
+          <div class="bot-feature"><span class="feature-dot" style="background:var(--gold)"></span>Fast SL/TP management system</div>
+          <div class="bot-feature"><span class="feature-dot" style="background:var(--gold)"></span>AI trend detection algorithm</div>
+          <div class="bot-feature"><span class="feature-dot" style="background:var(--gold)"></span>Smart adaptive trade management</div>
+          <div class="bot-feature"><span class="feature-dot" style="background:rgba(255,82,82,0.8)"></span>License per account (+$10 extra)</div>
+        </div>
+        <div class="bot-meta">
+          <div>
+            <div class="bot-price" style="background:linear-gradient(135deg,var(--gold),var(--gold3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">$100</div>
+            <div class="bot-price-note">+$10 PER EXTRA ACCOUNT</div>
+          </div>
+          <div class="bot-actions">
+            <button class="bot-btn bot-btn-buy" style="background:linear-gradient(135deg,var(--gold2),var(--gold3));" onclick="event.stopPropagation();openWhatsApp('Hello BLACK HAT TRADER, I want to order BlackHat Bot for $100.')">ORDER</button>
+            <button class="bot-btn bot-btn-info">DETAILS</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOT 4: EliteScalper -->
+      <div class="bot-card reveal neon-card" onclick="openModal('EliteScalper Bot','MEDIUM RISK SCALPER','100')">
+        <div class="bot-header">
+          <div class="bot-icon">⚡</div>
+          <div class="bot-risk risk-medium">MEDIUM</div>
+        </div>
+        <div class="bot-type">SCALPER // SESSION TRADER</div>
+        <div class="bot-name">EliteScalper Bot</div>
+        <div class="bot-desc">Balanced risk scalping bot delivering stable performance during optimal trading sessions with fast execution.</div>
+        <div class="bot-features">
+          <div class="bot-feature"><span class="feature-dot"></span>Balanced risk management</div>
+          <div class="bot-feature"><span class="feature-dot"></span>Stable session-based scalping</div>
+          <div class="bot-feature"><span class="feature-dot"></span>Ultra fast order execution</div>
+          <div class="bot-feature"><span class="feature-dot"></span>Optimized for session windows</div>
+          <div class="bot-feature"><span class="feature-dot"></span>Ideal for funded accounts</div>
+        </div>
+        <div class="bot-meta">
+          <div>
+            <div class="bot-price">$100</div>
+            <div class="bot-price-note">ONE-TIME LICENSE</div>
+          </div>
+          <div class="bot-actions">
+            <button class="bot-btn bot-btn-buy" onclick="event.stopPropagation();openWhatsApp('Hello BLACK HAT TRADER, I want to order EliteScalper Bot for $100.')">ORDER</button>
+            <button class="bot-btn bot-btn-info">DETAILS</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /bots-grid -->
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ==================== BUNDLE SECTION ==================== -->
+<section id="bundle">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">// SPECIAL OFFER</div>
+      <h2 class="section-title"><span class="accent-gold">VIP</span> BUNDLE DEAL</h2>
+      <div class="section-line" style="background:linear-gradient(90deg,transparent,var(--gold),transparent);"></div>
+    </div>
+    <div class="bundle-card reveal">
+      <div class="bundle-badge">BEST VALUE</div>
+      <div class="bundle-title">Ultimate Bot Bundle</div>
+      <div class="bundle-subtitle">ALL 4 BOTS INCLUDED — ONE LICENSE</div>
+      <div class="bundle-bots">
+        <div class="bundle-bot-chip">✓ FlipperBeast Bot</div>
+        <div class="bundle-bot-chip">✓ GemForex Bot</div>
+        <div class="bundle-bot-chip" style="border-color:rgba(245,200,66,0.3);color:var(--gold);">✓ BlackHat Bot</div>
+        <div class="bundle-bot-chip">✓ EliteScalper Bot</div>
+      </div>
+      <div class="bundle-pricing">
+        <div class="bundle-original">Original Value: $470</div>
+        <div class="bundle-price">$250</div>
+        <div class="bundle-save">YOU SAVE $220 — 47% OFF</div>
+      </div>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="openWhatsApp('Hello BLACK HAT TRADER, I want to order the Ultimate Bot Bundle for $250.')">🎯 Order Bundle Now</button>
+        <button class="btn btn-outline-blue" onclick="openModal('Ultimate Bot Bundle','ALL 4 BOTS','250')">📋 Installation Guide</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ==================== INDICATORS SECTION ==================== -->
+<section id="indicators">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">// PROFESSIONAL INDICATORS</div>
+      <h2 class="section-title"><span class="accent-blue">MANUAL</span> TRADING <span class="accent-gold">SYSTEMS</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="indicator-card reveal neon-card">
+      <div class="scan-overlay"></div>
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--neon-blue),var(--neon-cyan),var(--gold),transparent);"></div>
+      <div class="ind-top-badge">⭐ TOP RECOMMENDED PRODUCT</div>
+      <div class="ind-layout">
+        <div class="ind-left">
+          <h3 class="ind-title">VM MILLIONARE<br/><span class="grad-blue">INDICATOR PACK</span></h3>
+          <p class="ind-desc">Professional manual trading system designed for precision market entries. Used by top traders globally for consistent, high-accuracy signals.</p>
+          <div class="ind-list">
+            <div class="ind-item"><span class="ind-num">01</span> Smart Entry Indicator</div>
+            <div class="ind-item"><span class="ind-num">02</span> Trend Detector</div>
+            <div class="ind-item"><span class="ind-num">03</span> Reversal Finder</div>
+            <div class="ind-item"><span class="ind-num">04</span> Sniper Scalper</div>
+            <div class="ind-item"><span class="ind-num">05</span> Market Structure</div>
+            <div class="ind-item"><span class="ind-num">06</span> Liquidity Zones</div>
+            <div class="ind-item" style="grid-column:1/-1;"><span class="ind-num">07</span> Smart TP/SL Indicator</div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="openWhatsApp('Hello BLACK HAT TRADER, I want to order the VM Millionare Indicator Pack for $1500.')">💳 Order Now — $1,500</button>
+            <button class="btn btn-secondary" onclick="openModal('VM Millionare Indicator Pack','PROFESSIONAL INDICATORS','1500')">📋 Install Guide</button>
+          </div>
+        </div>
+        <div class="ind-right">
+          <div class="accuracy-ring">
+            <svg class="accuracy-svg" width="200" height="200" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(0,212,255,0.08)" stroke-width="12"/>
+              <circle cx="100" cy="100" r="85" fill="none" stroke="url(#acc-grad)" stroke-width="12"
+                stroke-dasharray="534" stroke-dashoffset="27" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="acc-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00d4ff"/>
+                  <stop offset="100%" stop-color="#f5c842"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="accuracy-text">
+              <span class="accuracy-num">95%</span>
+              <span class="accuracy-label">ACCURACY</span>
+            </div>
+          </div>
+          <div class="ind-chart-mock">
+            <div class="chart-candles" id="ind-chart">
+              <!-- Generated by JS -->
+            </div>
+            <div class="chart-line-indicator cli-blue"></div>
+            <div class="chart-line-indicator cli-gold"></div>
+            <div class="chart-line-indicator cli-cyan"></div>
+            <div class="chart-signal" style="margin-top:10px;">
+              <div style="display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:0.65rem;color:#00e676;">
+                <div class="signal-dot buy"></div> BUY SIGNAL
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:0.65rem;color:#ff5252;">
+                <div class="signal-dot sell"></div> SELL SIGNAL
+              </div>
+            </div>
+          </div>
+          <div class="ind-price-box" style="margin-top:20px;">
+            <span class="ind-price">$1,500</span>
+            <div class="ind-price-note">LIFETIME LICENSE — 7 INDICATORS INCLUDED</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ==================== REVIEWS ==================== -->
+<section id="reviews" style="padding:100px 0;">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">// SOCIAL PROOF</div>
+      <h2 class="section-title">TRADER <span class="accent-blue">REVIEWS</span></h2>
+      <div class="section-line"></div>
+      <p class="section-desc">Join thousands of traders worldwide who trust BLACK HAT TRADER for their trading success.</p>
+    </div>
+  </div>
+
+  <div class="reviews-carousel" style="padding:10px 0 20px;">
+    <div class="reviews-track" id="reviews-track">
+      <!-- Reviews populated by JS -->
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ==================== FAQ ==================== -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">// HELP CENTER</div>
+      <h2 class="section-title">FREQUENTLY ASKED <span class="accent-blue">QUESTIONS</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal" onclick="toggleFaq(this)">
+        <div class="faq-q">Do the bots work on Exness?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Yes! All our trading bots are fully optimized and tested for Exness MT5 platform. We recommend using Exness for best performance due to their ultra-low spreads and fast execution speeds. Our team provides dedicated support for Exness account setup and bot configuration.</p></div>
+      </div>
+      <div class="faq-item reveal" onclick="toggleFaq(this)">
+        <div class="faq-q">Are the bots safe to use?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Our bots are designed with built-in risk management systems including stop loss, take profit, and maximum drawdown limits. However, all trading involves risk. We strongly recommend starting with recommended minimum balances and using proper risk management. GemForex Bot is our safest option for conservative traders.</p></div>
+      </div>
+      <div class="faq-item reveal" onclick="toggleFaq(this)">
+        <div class="faq-q">Do the VM Millionare indicators repaint?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>No! The VM Millionare Indicator Pack does NOT repaint. Our indicators generate fixed signals that remain on the chart after candle close, ensuring you can trust every signal for your trading decisions. This is a core feature that distinguishes our indicators from inferior alternatives in the market.</p></div>
+      </div>
+      <div class="faq-item reveal" onclick="toggleFaq(this)">
+        <div class="faq-q">Is installation easy? Do I need coding skills?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Absolutely no coding required! Installation is simple: download the files, copy them into your MT5 Experts folder, restart MT5, and attach to your chart. Our team provides full step-by-step video tutorials and live WhatsApp support to guide you through the entire setup process within minutes.</p></div>
+      </div>
+      <div class="faq-item reveal" onclick="toggleFaq(this)">
+        <div class="faq-q">Is there customer support available?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Yes! We provide 24/7 customer support via WhatsApp. Our dedicated team of trading experts is available to help with installation, configuration, strategy questions, and ongoing performance optimization. We are committed to your success and offer lifetime support with every product purchase.</p></div>
+      </div>
+      <div class="faq-item reveal" onclick="toggleFaq(this)">
+        <div class="faq-q">Can I use one license on multiple accounts?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Each license is bound to one MT5 account number. For the BlackHat Bot specifically, additional account licenses are available for just $10 per extra account. For other bots, please contact us via WhatsApp to discuss multi-account licensing options and bundle pricing.</p></div>
+      </div>
+      <div class="faq-item reveal" onclick="toggleFaq(this)">
+        <div class="faq-q">What is the minimum recommended starting balance?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Minimum balances vary by bot: FlipperBeast Bot recommends $150+, GemForex Bot works from $50+, BlackHat Bot from $100+, and EliteScalper Bot from $100+. For the bundle, we recommend starting with at least $200. Lower balances can be used but may affect performance and risk exposure.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <div class="logo-ring" style="width:44px;height:44px;">
+            <svg width="26" height="26" viewBox="0 0 50 50" fill="none">
+              <polygon points="25,2 47,13 47,37 25,48 3,37 3,13" fill="none" stroke="#00d4ff" stroke-width="2"/>
+              <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#00d4ff" font-family="Orbitron" font-size="11" font-weight="bold">BH</text>
+            </svg>
+          </div>
+          <span class="logo-text" style="font-size:0.9rem;">BLACK HAT TRADER</span>
+        </div>
+        <p class="footer-desc">Premium AI-powered Forex & Crypto trading systems. Professional trading bots and indicators for serious traders worldwide.</p>
+        <button class="btn btn-whatsapp" style="font-size:0.7rem;padding:10px 20px;" onclick="openWhatsApp('Hello BLACK HAT TRADER, I want to get started.')">💬 Chat on WhatsApp</button>
+      </div>
+      <div>
+        <div class="footer-col-title">Products</div>
+        <div class="footer-links">
+          <a href="#bots" onclick="document.getElementById('bots').scrollIntoView({behavior:'smooth'});return false;">FlipperBeast Bot</a>
+          <a href="#bots">GemForex Bot</a>
+          <a href="#bots">BlackHat Bot</a>
+          <a href="#bots">EliteScalper Bot</a>
+          <a href="#bundle">Bot Bundle ($250)</a>
+          <a href="#indicators">VM Millionare Pack</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="#faq">FAQ</a>
+          <a href="#" onclick="openWhatsApp('Hello, I need installation help.')">Installation Help</a>
+          <a href="#" onclick="openWhatsApp('Hello, I need technical support.')">Technical Support</a>
+          <a href="#reviews">Trader Reviews</a>
+        </div>
+        <div class="footer-col-title" style="margin-top:28px;">Contact</div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">
+          <div style="margin-bottom:8px;">📱 WhatsApp: +92 333 427 4582</div>
+          <div>🌐 Platform: MT5 / Exness</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 BLACK HAT TRADER. ALL RIGHTS RESERVED.</div>
+      <div class="footer-legal">
+        <a href="#">Risk Disclaimer</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--gray2);text-align:center;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.03);">
+      ⚠️ RISK DISCLAIMER: Trading Forex and Crypto involves substantial risk of loss. Past performance is not indicative of future results. Only trade with capital you can afford to lose.
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== WHATSAPP FLOAT ==================== -->
+<a href="#" class="wa-float" onclick="openWhatsApp('Hello BLACK HAT TRADER, I need assistance.');return false;" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- ==================== INSTALLATION MODAL ==================== -->
+<div class="modal-overlay" id="modal" onclick="closeModalOverlay(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">INSTALLATION GUIDE — MT5</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-product-name" id="modal-product-name">FlipperBeast Bot</div>
+      <div class="modal-product-sub" id="modal-product-sub">GOLD ONLY BOT</div>
+      <div class="install-steps">
+        <div class="install-step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <div class="step-title">Purchase & Download Files</div>
+            <div class="step-desc">Complete your order via WhatsApp. Our team will send you the bot/indicator files immediately after payment confirmation.</div>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <div class="step-title">Install MetaTrader 5 (MT5)</div>
+            <div class="step-desc">Download and install MT5 from your broker (Exness recommended). Create or log into your trading account.</div>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <div class="step-title">Copy Files to Experts Folder</div>
+            <div class="step-desc">In MT5, go to File → Open Data Folder → MQL5 → Experts. Paste the .ex5 bot files here. For indicators, paste in the Indicators folder.</div>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <div class="step-title">Restart MetaTrader 5</div>
+            <div class="step-desc">Close and reopen MT5 completely. The bot/indicator will now appear in your Navigator panel under Expert Advisors or Indicators.</div>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="step-num">05</div>
+          <div class="step-content">
+            <div class="step-title">Attach to Chart</div>
+            <div class="step-desc">Drag the bot/indicator from Navigator onto your desired chart. For bots, ensure Auto Trading is enabled (green button in toolbar).</div>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="step-num">06</div>
+          <div class="step-content">
+            <div class="step-title">Configure Settings</div>
+            <div class="step-desc">Set your lot size, risk percentage, and other parameters. Our team provides recommended settings for optimal performance via WhatsApp.</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-wa-section">
+        <div class="modal-wa-title">💬 NEED HELP WITH INSTALLATION?</div>
+        <div class="modal-wa-desc">Our expert team provides live installation support via WhatsApp — available 24/7</div>
+        <button class="btn btn-whatsapp" id="modal-wa-btn" onclick="">📱 Get WhatsApp Support</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// ===================== LOADER =====================
+window.addEventListener('load', () => {
+  const loader = document.getElementById('loader');
+  const percentEl = document.getElementById('loader-percent');
+  let pct = 0;
+
+  const pctInterval = setInterval(() => {
+    pct = Math.min(100, pct + Math.random() * 5 + 1);
+    percentEl.textContent = Math.floor(pct) + '%';
+    if (pct >= 100) {
+      percentEl.textContent = '100%';
+      clearInterval(pctInterval);
+    }
+  }, 80);
+
+  setTimeout(() => {
+    loader.style.opacity = '0';
+    loader.style.transition = 'opacity 0.8s ease';
+    setTimeout(() => {
+      loader.style.display = 'none';
+      document.body.classList.remove('loader-active');
+      initScrollReveal();
+      animateCounters();
+    }, 800);
+  }, 5000);
+});
+
+// ===================== CUSTOM CURSOR =====================
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursor-trail');
+let mx = 0, my = 0, tx = 0, ty = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+function animateTrail() {
+  tx += (mx - tx) * 0.12;
+  ty += (my - ty) * 0.12;
+  trail.style.left = tx + 'px';
+  trail.style.top = ty + 'px';
+  requestAnimationFrame(animateTrail);
+}
+animateTrail();
+
+document.addEventListener('mousedown', () => cursor.classList.add('click'));
+document.addEventListener('mouseup', () => cursor.classList.remove('click'));
+
+// ===================== NAVBAR SCROLL =====================
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===================== MOBILE NAV =====================
+function toggleMobile() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// ===================== SCROLL REVEAL =====================
+function initScrollReveal() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+// ===================== COUNTER ANIMATION =====================
+function animateCounters() {
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = parseInt(el.getAttribute('data-target'));
+    const prefix = el.getAttribute('data-prefix') || '';
+    const duration = 2000;
+    const start = performance.now();
+
+    const step = (now) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.floor(eased * target);
+
+      if (prefix === '$') {
+        el.textContent = prefix + val.toLocaleString();
+      } else {
+        el.textContent = val.toLocaleString();
+      }
+
+      if (progress < 1) requestAnimationFrame(step);
+      else {
+        if (prefix === '$') el.textContent = prefix + target.toLocaleString();
+        else el.textContent = target.toLocaleString();
+      }
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+// ===================== PARTICLE SYSTEM =====================
+(function() {
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const colors = ['rgba(0,212,255,', 'rgba(245,200,66,', 'rgba(0,255,238,'];
+
+  function Particle() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.vx = (Math.random() - 0.5) * 0.4;
+    this.vy = (Math.random() - 0.5) * 0.4;
+    this.r = Math.random() * 1.5 + 0.3;
+    this.c = colors[Math.floor(Math.random() * colors.length)];
+    this.a = Math.random() * 0.6 + 0.1;
+  }
+
+  for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W;
+      if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H;
+      if (p.y > H) p.y = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.c + p.a + ')';
+      ctx.fill();
+    });
+
+    // Draw connecting lines
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 100) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(0,212,255,${0.04 * (1 - dist/100)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ===================== WHATSAPP =====================
+function openWhatsApp(msg) {
+  const phone = '923334274582';
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+// ===================== MODAL =====================
+function openModal(name, type, price) {
+  document.getElementById('modal-product-name').textContent = name;
+  document.getElementById('modal-product-sub').textContent = type;
+  const waMsg = `Hello BLACK HAT TRADER, I want to order ${name} for $${price}. Please help me with installation.`;
+  document.getElementById('modal-wa-btn').setAttribute('onclick', `openWhatsApp('${waMsg}')`);
+  document.getElementById('modal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+}
+
+function closeModalOverlay(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+// ===================== FAQ =====================
+function toggleFaq(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ===================== REVIEWS DATA =====================
+const reviews = [
+  { name: 'Ali Khan', country: '🇵🇰 Pakistan', text: '"VM Millionare indicators are incredibly accurate. My win rate jumped to 87% within the first month of using them!"', product: 'VM Millionare Pack', initial: 'AK', gold: false },
+  { name: 'Rahul Sharma', country: '🇮🇳 India', text: '"GemForex bot gives consistent profits every week. I started with $200 and doubled my account in 6 weeks!"', product: 'GemForex Bot', initial: 'RS', gold: true },
+  { name: 'Usman Ahmed', country: '🇵🇰 Pakistan', text: '"Best forex tools website I have ever used. The support team is excellent and very helpful!"', product: 'Bot Bundle', initial: 'UA', gold: false },
+  { name: 'Arjun Patel', country: '🇮🇳 India', text: '"FlipperBeast bot is insanely powerful on Gold. Made 40% ROI in just 3 weeks. Absolutely incredible!"', product: 'FlipperBeast Bot', initial: 'AP', gold: true },
+  { name: 'Muhammad Bilal', country: '🇵🇰 Pakistan', text: '"BlackHat Bot has been running on my account for 2 months now. Consistent results every single day."', product: 'BlackHat Bot', initial: 'MB', gold: false },
+  { name: 'Priya Nair', country: '🇮🇳 India', text: '"The indicator pack is a game changer. Sniper Scalper alone is worth 10x the price. Highly recommend!"', product: 'VM Millionare Pack', initial: 'PN', gold: true },
+  { name: 'Syed Raza', country: '🇵🇰 Pakistan', text: '"I was skeptical at first but after seeing 3 weeks of profits I am now a believer. Elite Scalper is incredible!"', product: 'EliteScalper Bot', initial: 'SR', gold: false },
+  { name: 'Vikram Singh', country: '🇮🇳 India', text: '"Their WhatsApp support is 24/7 and always helpful. Installation was done for me step by step. Perfect service!"', product: 'Bot Bundle', initial: 'VS', gold: true },
+  { name: 'Hamza Qureshi', country: '🇵🇰 Pakistan', text: '"GemForex Bot is perfect for beginners. Low drawdown, consistent gains. I recommend it to all new traders!"', product: 'GemForex Bot', initial: 'HQ', gold: false },
+  { name: 'Ananya Gupta', country: '🇮🇳 India', text: '"The Market Structure Indicator changed how I understand price action. Black Hat Trader team is top class!"', product: 'VM Millionare Pack', initial: 'AG', gold: true },
+  { name: 'Asad Malik', country: '🇵🇰 Pakistan', text: '"Bought the bundle deal — best decision ever. All 4 bots running together is like having a trading firm!"', product: 'Bot Bundle', initial: 'AM', gold: false },
+  { name: 'Rohit Verma', country: '🇮🇳 India', text: '"FlipperBeast on Gold is absolutely wild in volatile markets. Best bot for XAUUSD traders without question!"', product: 'FlipperBeast Bot', initial: 'RV', gold: true },
+  { name: 'Tariq Hassan', country: '🇵🇰 Pakistan', text: '"I have tried many bots but BlackHat Bot has the best trend detection I have ever seen. Worth every penny!"', product: 'BlackHat Bot', initial: 'TH', gold: false },
+  { name: 'Deepak Kumar', country: '🇮🇳 India', text: '"Liquidity Zones indicator is mind blowing. I now trade at exact institutional levels. Thank you Black Hat Trader!"', product: 'VM Millionare Pack', initial: 'DK', gold: true },
+  { name: 'Faisal Cheema', country: '🇵🇰 Pakistan', text: '"Started with EliteScalper Bot 5 weeks ago. Already 35% profit. Very stable and consistent performance!"', product: 'EliteScalper Bot', initial: 'FC', gold: false },
+  { name: 'Suresh Rao', country: '🇮🇳 India', text: '"Professional quality products at very reasonable prices. Black Hat Trader is the best trading tools provider!"', product: 'GemForex Bot', initial: 'SR2', gold: true },
+  { name: 'Imran Butt', country: '🇵🇰 Pakistan', text: '"The Trend Detector indicator combined with Smart Entry is a lethal combo. 90%+ accuracy in my experience!"', product: 'VM Millionare Pack', initial: 'IB', gold: false },
+  { name: 'Kavita Shah', country: '🇮🇳 India', text: '"As a woman trader I was nervous to start but the Black Hat Trader team guided me through everything. Amazing support!"', product: 'Bot Bundle', initial: 'KS', gold: true },
+  { name: 'Zubair Akhtar', country: '🇵🇰 Pakistan', text: '"FlipperBeast Bot made my account grow 60% in one month. I never thought automated trading could be this profitable!"', product: 'FlipperBeast Bot', initial: 'ZA', gold: false },
+  { name: 'Nikhil Sharma', country: '🇮🇳 India', text: '"Smart TP/SL indicator is exactly what I needed. No more guessing where to place exits. Black Hat Trader delivers!"', product: 'VM Millionare Pack', initial: 'NS', gold: true },
+  { name: 'Junaid Khan', country: '🇵🇰 Pakistan', text: '"I use the full bundle and all 4 bots are profitable. GemForex and EliteScalper are my personal favorites!"', product: 'Bot Bundle', initial: 'JK', gold: false },
+  { name: 'Pooja Mehta', country: '🇮🇳 India', text: '"Reversal Finder indicator catches tops and bottoms with scary accuracy. Used to lose money, now I profit daily!"', product: 'VM Millionare Pack', initial: 'PM', gold: true },
+];
+
+function buildReviews() {
+  const track = document.getElementById('reviews-track');
+  const allReviews = [...reviews, ...reviews]; // duplicate for loop
+  allReviews.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'review-card';
+    card.innerHTML = `
+      <div class="review-top">
+        <div class="review-avatar ${r.gold ? 'gold-av' : ''}">${r.initial}</div>
+        <div>
+          <div class="review-name">${r.name}</div>
+          <div class="review-country">${r.country}</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">${r.text}</div>
+      <div class="review-product">// ${r.product}</div>
+    `;
+    track.appendChild(card);
+  });
+}
+buildReviews();
+
+// ===================== INDICATOR CHART =====================
+(function buildIndChart() {
+  const container = document.getElementById('ind-chart');
+  if (!container) return;
+  const heights = [30,45,20,55,35,65,40,70,30,60,50,75,45,80,35,65,55,90,40,70];
+  heights.forEach((h, i) => {
+    const c = document.createElement('div');
+    c.className = 'chart-candle ' + (Math.random() > 0.35 ? 'bull' : 'bear');
+    c.style.height = h + 'px';
+    c.style.animationDelay = (i * 0.1) + 's';
+    container.appendChild(c);
+  });
+})();
+
+// ===================== MINI CHART ANIMATION =====================
+setInterval(() => {
+  document.querySelectorAll('.chart-candle').forEach(c => {
+    const newH = Math.random() * 80 + 10;
+    c.style.height = newH + 'px';
+    c.className = 'chart-candle ' + (Math.random() > 0.4 ? 'bull' : 'bear');
+  });
+}, 2000);
+
+// ===================== 3D TILT EFFECT =====================
+document.querySelectorAll('.bot-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `translateY(-8px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// ===================== KEYBOARD CLOSE MODAL =====================
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// Trigger scroll reveal after short delay for initial elements
+setTimeout(() => {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) el.classList.add('visible');
+  });
+}, 100);
+
+</script>
+</body>
+</html>
